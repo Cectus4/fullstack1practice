@@ -7,15 +7,36 @@
       name="description"
       content="Страница оформления онлайн-заказа в учебном интернет-магазине ShopProject."
     />
+    <meta name="theme-color" content="#2563eb" />
     <title>Оформление заказа — ShopProject</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232563eb'/%3E%3C/svg%3E"
+    />
+    <!-- style.css — базовые стили, responsive.css — адаптивные (подключается ПОСЛЕ style.css) -->
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/main.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
     <header class="site-header">
       <div class="site-header__inner">
         <a class="site-header__logo" href="index.html">ShopProject</a>
-        <nav class="site-nav" aria-label="Основная навигация">
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span class="site-nav__toggle-text">Меню</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li class="site-nav__item">
               <a class="site-nav__link" href="index.html">Главная</a>
@@ -30,6 +51,7 @@
               <a
                 class="site-nav__link site-nav__link--active"
                 href="order.html"
+                aria-current="page"
                 >Оформить заказ</a
               >
             </li>
@@ -41,25 +63,27 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a class="breadcrumbs__link" href="index.html">Главная</a>
         <span class="breadcrumbs__current">Оформление заказа</span>
       </nav>
 
-      <section class="section order-page">
-        <h1 class="section__title">Оформление заказа</h1>
-        <p>
+      <section class="section order-page" aria-labelledby="order-page-title">
+        <h1 class="section__title" id="order-page-title">Оформление заказа</h1>
+        <p class="section__text">
           Заполните контактные данные и выберите товар — мы свяжемся с вами для
           подтверждения заказа. Поля, отмеченные звёздочкой, обязательны.
         </p>
 
+        <!-- На мобильном — одна колонка, с 768px — две (см. css/responsive.css) -->
         <form
           class="order-form order-form--page"
           id="order-page-form"
           action="#"
           method="post"
           novalidate
+          data-validate
         >
           <div class="order-form__field">
             <label class="order-form__label" for="page-order-name"
@@ -103,11 +127,14 @@
               type="tel"
               inputmode="tel"
               placeholder="+7 (900) 000-00-00"
-              pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+              pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
               autocomplete="tel"
+              aria-describedby="page-order-phone-help"
               required
             />
-            <small class="order-form__help">Формат: +7 (900) 000-00-00</small>
+            <small class="order-form__help" id="page-order-phone-help"
+              >Формат: +7 (900) 000-00-00</small
+            >
           </div>
 
           <div class="order-form__field">
@@ -156,7 +183,7 @@
             </select>
           </div>
 
-          <div class="order-form__field">
+          <div class="order-form__field order-form__field--full">
             <label class="order-form__label" for="page-order-comment"
               >Комментарий к доставке</label
             >
@@ -169,7 +196,9 @@
             ></textarea>
           </div>
 
-          <div class="order-form__field order-form__field--checkbox">
+          <div
+            class="order-form__field order-form__field--checkbox order-form__field--full"
+          >
             <label class="order-form__checkbox-label">
               <input
                 class="order-form__checkbox"
@@ -193,7 +222,7 @@
         </form>
       </section>
 
-      <p class="success-message" id="success-message" hidden>
+      <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>
         Заказ успешно оформлен! Мы свяжемся с вами в ближайшее время.
       </p>
 
@@ -213,6 +242,6 @@
       </div>
     </footer>
 
-    <a class="scroll-top-btn" href="#" aria-label="Наверх">↑</a>
+    <a class="scroll-top-btn" href="#top" aria-label="Наверх">↑</a>
   </body>
 </html>

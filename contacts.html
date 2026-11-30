@@ -5,17 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Контактная информация учебного интернет-магазина ShopProject."
+      content="Контактная информация и форма обратной связи учебного интернет-магазина ShopProject."
     />
+    <meta name="theme-color" content="#2563eb" />
     <title>Контакты — ShopProject</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%232563eb'/%3E%3C/svg%3E"
+    />
+    <!-- style.css — базовые стили, responsive.css — адаптивные (подключается ПОСЛЕ style.css) -->
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/main.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
     <header class="site-header">
       <div class="site-header__inner">
         <a class="site-header__logo" href="index.html">ShopProject</a>
-        <nav class="site-nav" aria-label="Основная навигация">
+        <button
+          class="site-nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          hidden
+        >
+          <span class="site-nav__toggle-icon" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span class="site-nav__toggle-text">Меню</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
           <ul class="site-nav__list">
             <li class="site-nav__item">
               <a class="site-nav__link" href="index.html">Главная</a>
@@ -33,6 +54,7 @@
               <a
                 class="site-nav__link site-nav__link--active"
                 href="contacts.html"
+                aria-current="page"
                 >Контакты</a
               >
             </li>
@@ -41,60 +63,148 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a class="breadcrumbs__link" href="index.html">Главная</a>
         <span class="breadcrumbs__current">Контакты</span>
       </nav>
 
-      <section class="section">
-        <h1 class="section__title">Контакты</h1>
+      <section class="section" aria-labelledby="contacts-title">
+        <h1 class="section__title" id="contacts-title">Контакты</h1>
         <p class="section__text">
           Здесь размещается контактная информация учебного интернет-магазина
           ShopProject. Мы отвечаем на обращения в рабочие дни.
         </p>
 
-        <ul class="contacts-list">
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">Телефон</span>
-            <a class="contacts-list__value contacts-list__link" href="tel:+79000000000"
-              >+7&nbsp;(900)&nbsp;000&#8209;00&#8209;00</a
-            >
-          </li>
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">E-mail</span>
-            <a
-              class="contacts-list__value contacts-list__link"
-              href="mailto:info@example.com"
-              >info@example.com</a
-            >
-          </li>
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">Адрес</span>
-            <span class="contacts-list__value">г. Москва, учебный проект</span>
-          </li>
-          <li class="contacts-list__item">
-            <span class="contacts-list__label">Часы работы</span>
-            <span class="contacts-list__value">Пн–Пт, 10:00–19:00</span>
-          </li>
-        </ul>
+        <dl class="contacts-list">
+          <div class="contacts-list__item">
+            <dt class="contacts-list__label">Телефон</dt>
+            <dd class="contacts-list__value">
+              <a class="contacts-list__link" href="tel:+79000000000"
+                >+7&nbsp;(900)&nbsp;000&#8209;00&#8209;00</a
+              >
+            </dd>
+          </div>
+          <div class="contacts-list__item">
+            <dt class="contacts-list__label">E-mail</dt>
+            <dd class="contacts-list__value">
+              <a class="contacts-list__link" href="mailto:info@example.com"
+                >info@example.com</a
+              >
+            </dd>
+          </div>
+          <div class="contacts-list__item">
+            <dt class="contacts-list__label">Адрес</dt>
+            <dd class="contacts-list__value">г. Москва, учебный проект</dd>
+          </div>
+          <div class="contacts-list__item">
+            <dt class="contacts-list__label">Часы работы</dt>
+            <dd class="contacts-list__value">Пн–Пт, 10:00–19:00</dd>
+          </div>
+        </dl>
       </section>
 
-      <section class="section" id="feedback">
-        <h2 class="section__title">Обратная связь</h2>
+      <section class="section" id="feedback" aria-labelledby="feedback-title">
+        <h2 class="section__title" id="feedback-title">Обратная связь</h2>
         <p class="section__text">
-          Чтобы задать вопрос или оформить заказ, воспользуйтесь страницей
-          оформления заказа — это полная форма с выбором товара и датой связи.
-          Быстрая форма заявки открывается кнопкой «Заказать» в карточках товаров
-          на главной странице и в каталоге.
+          Задайте вопрос через форму ниже — мы ответим на указанный e-mail.
+          Для оформления заказа с выбором товара и датой связи удобнее
+          воспользоваться страницей «Оформить заказ».
         </p>
-        <p>
-          <a class="button button--primary" href="order.html"
-            >Оформить заказ</a
+
+        <!-- На мобильном — одна колонка, с 768px — две (см. css/responsive.css) -->
+        <form
+          class="order-form order-form--page"
+          id="feedback-form"
+          action="#"
+          method="post"
+          novalidate
+          data-validate
+        >
+          <div class="order-form__field">
+            <label class="order-form__label" for="feedback-name">Имя *</label>
+            <input
+              class="order-form__input"
+              id="feedback-name"
+              name="name"
+              type="text"
+              placeholder="Как к вам обращаться"
+              minlength="2"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="order-form__field">
+            <label class="order-form__label" for="feedback-email"
+              >E-mail *</label
+            >
+            <input
+              class="order-form__input"
+              id="feedback-email"
+              name="email"
+              type="email"
+              placeholder="example@mail.ru"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="order-form__field order-form__field--full">
+            <label class="order-form__label" for="feedback-topic"
+              >Тема обращения</label
+            >
+            <select class="order-form__select" id="feedback-topic" name="topic">
+              <option value="question" selected>Вопрос по товару</option>
+              <option value="delivery">Доставка</option>
+              <option value="cooperation">Сотрудничество</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="order-form__field order-form__field--full">
+            <label class="order-form__label" for="feedback-message"
+              >Сообщение *</label
+            >
+            <textarea
+              class="order-form__textarea"
+              id="feedback-message"
+              name="message"
+              rows="4"
+              minlength="10"
+              placeholder="Опишите ваш вопрос"
+              aria-describedby="feedback-message-help"
+              required
+            ></textarea>
+            <small class="order-form__help" id="feedback-message-help"
+              >Минимум 10 символов</small
+            >
+          </div>
+
+          <div
+            class="order-form__field order-form__field--checkbox order-form__field--full"
           >
-          <a class="button button--secondary" href="catalog.html"
-            >Перейти в каталог</a
-          >
+            <label class="order-form__checkbox-label">
+              <input
+                class="order-form__checkbox"
+                id="feedback-agreement"
+                name="agreement"
+                type="checkbox"
+                required
+              />
+              Я согласен на обработку персональных данных *
+            </label>
+          </div>
+
+          <div class="order-form__actions">
+            <button class="button button--primary" type="submit">
+              Отправить сообщение
+            </button>
+          </div>
+        </form>
+
+        <p class="success-message" id="success-message" role="status" tabindex="-1" hidden>
+          Сообщение отправлено! Мы ответим на указанный e-mail в рабочее время.
         </p>
       </section>
 
@@ -103,6 +213,14 @@
         <p class="aside-info__text">
           Проект выполнен в рамках дисциплины «Фронтенд и бэкенд разработка».
           Все данные на сайте вымышлены и используются только в учебных целях.
+        </p>
+        <p class="feedback-actions">
+          <a class="button button--secondary" href="order.html"
+            >Оформить заказ</a
+          >
+          <a class="button button--secondary" href="catalog.html"
+            >Перейти в каталог</a
+          >
         </p>
       </aside>
     </main>
@@ -114,6 +232,6 @@
       </div>
     </footer>
 
-    <a class="scroll-top-btn" href="#" aria-label="Наверх">↑</a>
+    <a class="scroll-top-btn" href="#top" aria-label="Наверх">↑</a>
   </body>
 </html>

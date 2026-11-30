@@ -4,9 +4,11 @@ Thumbs.db
 
 # Настройки редактора
 .vscode/
+.idea/
 
 # Логи
 *.log
+lighthouse-last-run.json
 
 # Временные файлы
 *.tmp
@@ -15,3 +17,8 @@ Thumbs.db
 # Переменные окружения
 .env
 .env.*
+
+# Node.js (для локального запуска Lighthouse) — в проекте не используется
+node_modules/
+package.json
+package-lock.json

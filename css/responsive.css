@@ -1,0 +1,605 @@
+/* ============================================================
+   responsive.css — адаптивные стили проекта (КР №3)
+   Тема: «Адаптивная вёрстка и доступность многостраничного
+   HTML/CSS-сайта».
+
+   ПОДХОД: Mobile First.
+   1) Сначала описано состояние для мобильного экрана (без медиазапросов).
+   2) Затем экран «расширяется» через @media (min-width: …).
+
+   Контрольные точки (совпадают с проверяемыми ширинами):
+     < 640px  — мобильный (360px, 430px)
+     ≥ 640px  — большой смартфон / небольшой планшет
+     ≥ 768px  — планшет (двухколоночные формы, таблица в виде таблицы)
+     ≥ 1024px — desktop (горизонтальное меню, сайдбар фильтров, 3 колонки)
+     ≥ 1440px — широкий desktop (контейнер 1200px)
+
+   Файл подключается ПОСЛЕ css/style.css, поэтому его правила
+   переопределяют базовые стили при тех же селекторах.
+   ============================================================ */
+
+/* ===============================
+   0. Responsive images: изображения и видео никогда не выходят
+      за границы контейнера
+   =============================== */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===============================
+   1. Шапка и навигация — мобильное состояние
+   Классы site-header--js и site-header--nav-open добавляет js/main.js.
+   Без JavaScript меню остаётся всегда видимым (прогрессивное улучшение).
+   =============================== */
+.site-header--js .site-nav {
+  display: none;
+  flex-basis: 100%;
+  order: 3;
+}
+
+.site-header--js.site-header--nav-open .site-nav {
+  display: block;
+}
+
+.site-header--js .site-nav__list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: var(--space-sm) 0 var(--space-xs);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-header--js .site-nav__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+}
+
+.site-header--js .site-nav__link::after {
+  content: '›';
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.site-header--js .site-nav__link[aria-current='page']::after {
+  content: '✓';
+  opacity: 1;
+}
+
+/* ===============================
+   2. Hero — мобильное состояние
+   =============================== */
+.hero {
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.hero__text {
+  font-size: 16px;
+}
+
+/* ===============================
+   3. Сетка карточек — мобильное состояние (1 колонка).
+      Базовое правило grid-template-columns: minmax(0, 1fr)
+      задано в style.css. minmax(0, …) не даёт контенту
+      распирать колонку и создавать горизонтальный скролл.
+   =============================== */
+.product-card__actions .button {
+  flex: 1 1 100%;
+}
+
+/* ===============================
+   4. Каталог и фильтры — мобильное состояние
+   Порядок областей: тулбар → фильтры → товары, чтобы панель
+   фильтров раскрывалась ПОД кнопкой «Фильтры».
+   Фильтры спрятаны за кнопкой (js/main.js ставит атрибут hidden
+   на aside). Без JS фильтры видны всегда.
+   =============================== */
+.catalog-layout {
+  grid-template-areas:
+    'toolbar'
+    'filters'
+    'products';
+}
+
+.catalog-toolbar {
+  grid-area: toolbar;
+  gap: var(--space-sm);
+  margin-bottom: 0;
+}
+
+.catalog-filters {
+  grid-area: filters;
+}
+
+.catalog-products {
+  grid-area: products;
+}
+
+.catalog-results {
+  flex: 1 1 auto;
+}
+
+.catalog-sort {
+  width: 100%;
+  margin-left: 0;
+}
+
+.catalog-sort__select {
+  flex: 1 1 auto;
+}
+
+.catalog-filters {
+  padding: var(--space-md);
+}
+
+.filters-form__group {
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* ===============================
+   5. Формы — мобильное состояние: одна колонка,
+      кнопки во всю ширину, поля не уже 44px по высоте
+   =============================== */
+.order-form__actions .button,
+.feedback-actions .button {
+  flex: 1 1 100%;
+}
+
+.order-page {
+  padding: var(--space-md);
+}
+
+.order-dialog {
+  padding: var(--space-md);
+}
+
+/* ===============================
+   6. Таблица характеристик — карточное представление.
+   thead скрывается визуально (остаётся для скринридеров),
+   каждая строка превращается в «карточку»: параметр слева,
+   значение справа. Прокрутка внутри .table-wrapper не нужна.
+   =============================== */
+.table-wrapper {
+  overflow: visible;
+}
+
+.product-table,
+.product-table tbody,
+.product-table tr,
+.product-table th,
+.product-table td {
+  display: block;
+  width: 100%;
+}
+
+/* caption в «блочной» таблице иначе сжимается в узкую колонку */
+.product-table__caption {
+  display: block;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md) 0;
+}
+
+.product-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.product-table tr {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding: 12px var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.product-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.product-table tbody th {
+  flex: 0 0 42%;
+  padding: 0;
+  border: none;
+  font-weight: 600;
+}
+
+.product-table tbody td {
+  flex: 1 1 auto;
+  padding: 0;
+  border: none;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ===============================
+   7. Контакты и подвал — мобильное состояние
+   =============================== */
+.site-footer__inner {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ===============================
+   8. Прочее
+   =============================== */
+.product-detail {
+  gap: var(--space-lg);
+}
+
+/* ============================================================
+   ≥ 480px — крупные смартфоны (например, 430–479px → уже 2 карточки)
+   ============================================================ */
+@media (min-width: 480px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .advantages-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-card {
+    padding: var(--space-sm);
+  }
+
+  .product-card__title {
+    font-size: 17px;
+  }
+}
+
+/* ============================================================
+   ≥ 640px — большой смартфон landscape / небольшой планшет
+   ============================================================ */
+@media (min-width: 640px) {
+  .hero {
+    min-height: 420px;
+    padding: 48px 40px;
+  }
+
+  /* На широких экранах текст hero прижат влево, поэтому подложка
+     плотнее слева (под текстом) и светлее справа, где виден робот */
+  .hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.96) 0%,
+      rgba(15, 23, 42, 0.9) 40%,
+      rgba(15, 23, 42, 0.6) 72%,
+      rgba(15, 23, 42, 0.3) 100%
+    );
+  }
+
+  .hero__text {
+    font-size: 18px;
+  }
+
+  .product-card {
+    padding: var(--space-md);
+  }
+
+  .product-card__title {
+    font-size: 19px;
+  }
+
+  .product-card__actions .button,
+  .order-form__actions .button,
+  .feedback-actions .button {
+    flex: 1 1 auto;
+  }
+
+  .order-page {
+    padding: var(--space-xl);
+  }
+
+  .contacts-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contacts-list__item {
+    flex-direction: column;
+  }
+
+  .catalog-sort {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .catalog-filters {
+    padding: var(--space-lg);
+  }
+
+  .site-footer__inner {
+    flex-direction: row;
+  }
+
+  .order-dialog {
+    padding: var(--space-lg) var(--space-xl);
+  }
+}
+
+/* ============================================================
+   ≥ 768px — планшет
+   ============================================================ */
+@media (min-width: 768px) {
+  .hero {
+    min-height: 440px;
+  }
+
+  /* Форма заявки: две колонки, «длинные» поля занимают всю ширину */
+  .order-form--page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 760px;
+  }
+
+  .order-form--page .order-form__field--full,
+  .order-form--page .order-form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .order-form--page .order-form__actions .button {
+    flex: 0 1 auto;
+  }
+
+  /* Таблица характеристик снова таблица; если она шире контейнера,
+     прокручивается только .table-wrapper, а не вся страница */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .product-table {
+    display: table;
+    width: 100%;
+    min-width: 520px;
+  }
+
+  .product-table tbody {
+    display: table-row-group;
+  }
+
+  .product-table__caption {
+    display: table-caption;
+    padding: 0 0 var(--space-sm);
+  }
+
+  .product-table tr {
+    display: table-row;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .product-table thead {
+    display: table-header-group;
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .product-table th,
+  .product-table td {
+    display: table-cell;
+    width: auto;
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .product-table tbody th {
+    width: 40%;
+  }
+
+  .product-table tbody td {
+    text-align: left;
+  }
+
+  .product-table tbody tr:last-child th,
+  .product-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .scroll-top-btn {
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+  }
+
+  .site-footer__inner {
+    padding: var(--space-xl) var(--space-lg);
+  }
+}
+
+/* ============================================================
+   ≥ 1024px — desktop (небольшой)
+   ============================================================ */
+@media (min-width: 1024px) {
+  /* Навигация: горизонтальное меню, кнопка-бургер скрыта */
+  .site-header__inner {
+    flex-wrap: nowrap;
+    gap: var(--space-lg);
+    padding: 10px var(--space-lg);
+  }
+
+  .site-header--js .site-nav {
+    display: block;
+    flex-basis: auto;
+    order: 0;
+    margin-left: auto;
+  }
+
+  .site-header--js .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    padding: 0;
+    border-top: none;
+  }
+
+  .site-header--js .site-nav__link {
+    display: inline-flex;
+    width: auto;
+    padding: 8px 14px;
+  }
+
+  .site-header--js .site-nav__link::after {
+    content: none;
+  }
+
+  .site-nav__toggle {
+    display: none;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 480px;
+    padding: 56px 64px;
+  }
+
+  .hero__text {
+    font-size: 19px;
+  }
+
+  /* Преимущества — 4 колонки */
+  .advantages-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Сетка карточек главной — 3 колонки */
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Каталог: сайдбар фильтров слева (липкий), справа — тулбар и товары */
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas:
+      'filters toolbar'
+      'filters products';
+    gap: var(--space-md) var(--space-lg);
+  }
+
+  .catalog-filters,
+  .catalog-filters[hidden] {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-height) + 16px);
+  }
+
+  .catalog-toolbar {
+    margin-bottom: var(--space-sm);
+  }
+
+  .catalog-filters__toggle {
+    display: none;
+  }
+
+  /* В каталоге с сайдбаром места меньше — 2 колонки */
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Страница товара: карточка слева, характеристики справа */
+  .product-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  /* Контакты — 4 колонки */
+  .contacts-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .contacts-list__item {
+    flex-direction: column;
+  }
+
+  .catalog-results {
+    flex: 0 1 auto;
+  }
+
+  .catalog-sort {
+    margin-left: auto;
+  }
+}
+
+/* ============================================================
+   ≥ 1200px — просторный desktop: в каталоге 3 колонки карточек
+   ============================================================ */
+@media (min-width: 1200px) {
+  .catalog-products .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   ≥ 1440px — широкий desktop: шире контейнер и крупнее hero
+   ============================================================ */
+@media (min-width: 1440px) {
+  :root {
+    --container-width: 1200px;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 64px 72px;
+  }
+
+  .hero__content {
+    max-width: 760px;
+  }
+
+  .hero__text {
+    font-size: 20px;
+  }
+
+  .product-card__title {
+    font-size: 20px;
+  }
+}
+
+/* ============================================================
+   Ориентация landscape на невысоких смартфонах: компактный hero,
+   чтобы первый экран не занимал всю высоту
+   ============================================================ */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 480px) {
+  .hero {
+    min-height: 0;
+    padding: var(--space-lg);
+  }
+}
+
+/* ============================================================
+   Печать: убираем лишнее, чтобы форму и таблицу можно было распечатать
+   ============================================================ */
+@media print {
+  .site-header,
+  .scroll-top-btn,
+  .order-dialog,
+  .catalog-toolbar,
+  .filters-form__actions,
+  .order-form__actions {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
